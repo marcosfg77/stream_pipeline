@@ -12,6 +12,12 @@ public class Program {
 		
 		Stream<Integer> st1 = list.stream().map(x -> x * 10);
 		System.out.println(Arrays.toString(st1.toArray()));
+		
+		int sum = list.stream().reduce(0, (x, y) -> x + y);
+		//Observação, se fosse multiplicação o primeiro elemento séria 1, ficaria assim: .reduce(1, (x, y) -> x * y)
+		//Operação .reduce, pega o elemento inicial, que vai ser um elemento neutro da operação, e depois uma função
+		//que recebe dois argumentos que gera um resultado, que no caso é uma função de soma.
+		System.out.println("Sum = " + sum);
 	}
 	
 }
