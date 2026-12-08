@@ -2,6 +2,7 @@ package application;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class Program {
@@ -18,6 +19,9 @@ public class Program {
 		//Operação .reduce, pega o elemento inicial, que vai ser um elemento neutro da operação, e depois uma função
 		//que recebe dois argumentos que gera um resultado, que no caso é uma função de soma.
 		System.out.println("Sum = " + sum);
+		
+		List<Integer> newList = list.stream().filter(x -> x % 2 == 0).map(x -> x * 10).collect(Collectors.toList());
+		System.out.println(Arrays.toString(newList.toArray()));
 	}
 	
 }
